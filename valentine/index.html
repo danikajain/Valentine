@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dharam ❤️ Valentine</title>
+<style>
+body{
+  margin:0;
+  font-family:'Comic Sans MS', cursive;
+  background:linear-gradient(135deg,#ffe6eb,#fff0f5);
+  text-align:center;
+  overflow-x:hidden;
+}
+
+h1,h2{color:#ff2f6d;}
+
+#proposal{margin-top:80px;}
+
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  margin-top:40px;
+}
+
+button{
+  padding:18px 35px;
+  font-size:1.2em;
+  border:none;
+  border-radius:15px;
+  cursor:pointer;
+}
+
+#yesBtn{
+  background:#ff5c8a;
+  color:white;
+  animation:heartbeat 1.5s infinite;
+}
+
+#noBtn{
+  background:#ffd6e0;
+  color:#ff2f6d;
+}
+
+@keyframes heartbeat{
+  0%{transform:scale(1)}
+  25%{transform:scale(1.1)}
+  40%{transform:scale(1)}
+  60%{transform:scale(1.15)}
+  100%{transform:scale(1)}
+}
+
+.hidden{display:none;}
+
+/* Floating hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  width:20px;
+  height:20px;
+  background:red;
+  transform:rotate(-45deg);
+  animation:float 6s linear infinite;
+  z-index:0;
+}
+.heart::before,.heart::after{
+  content:'';
+  position:absolute;
+  width:20px;
+  height:20px;
+  background:red;
+  border-radius:50%;
+}
+.heart::before{top:-10px;left:0}
+.heart::after{left:10px;top:0}
+
+@keyframes float{
+  from{transform:translateY(0) rotate(-45deg);opacity:1}
+  to{transform:translateY(-110vh) rotate(-45deg);opacity:0}
+}
+
+/* Gallery */
+.gallery{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:15px;
+  margin:30px;
+}
+.gallery img{
+  width:140px;
+  height:140px;
+  object-fit:cover;
+  border-radius:15px;
+  cursor:pointer;
+}
+
+#letter{
+  max-width:600px;
+  margin:30px auto;
+  font-size:1.2em;
+  color:#ff2f6d;
+  white-space:pre-wrap;
+}
+
+/* Lightbox */
+#lightbox{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.8);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:50;
+}
+#lightbox img{
+  max-width:90%;
+  max-height:80%;
+  border-radius:15px;
+}
+</style>
+</head>
+<body>
+
+<audio id="music" loop>
+  <source src="romantic-music.mp3" type="audio/mpeg">
+</audio>
+
+<div id="proposal">
+  <h1>Dharam 💕</h1>
+  <h2>Will you be my Valentine?</h2>
+  <div class="buttons">
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+</div>
+
+<div id="yesPage" class="hidden">
+  <h2 style="color:#ff5c8a; margin-top:10px;">Forever Us ❤️</h2>
+  <h1>YAY ❤️</h1>
+  <div id="letter"></div>
+  <div class="gallery" style="filter: drop-shadow(0 0 15px rgba(255,92,138,0.4));">
+    <img src="photo1.jpeg" onclick="openLightbox(this.src)">
+    <img src="photo2.jpeg" onclick="openLightbox(this.src)">
+    <img src="photo3.jpeg" onclick="openLightbox(this.src)">
+    <img src="photo4.jpeg" onclick="openLightbox(this.src)">
+  </div>
+</div>
+
+<div id="lightbox" onclick="this.style.display='none'"><img></div>
+
+<script>
+// hearts
+for(let i=0;i<30;i++){
+  let h=document.createElement('div');
+  h.className='heart';
+  h.style.left=Math.random()*100+'vw';
+  h.style.animationDuration=4+Math.random()*4+'s';
+  document.body.appendChild(h);
+}
+
+const yesBtn=document.getElementById('yesBtn');
+const noBtn=document.getElementById('noBtn');
+const music=document.getElementById('music');
+
+noBtn.addEventListener('mouseenter',moveNo);
+noBtn.addEventListener('click',moveNo);
+
+function moveNo(){
+  noBtn.style.position='fixed';
+  noBtn.style.left=Math.random()*(window.innerWidth-100)+'px';
+  noBtn.style.top=Math.random()*(window.innerHeight-60)+'px';
+}
+
+yesBtn.addEventListener('click',()=>{
+  music.play();
+  document.getElementById('proposal').classList.add('hidden');
+  document.getElementById('yesPage').classList.remove('hidden');
+  
+  typeLetter();
+});
+
+
+const text=`Dharamuuuu,
+
+You are my favourite person, my happiest place, and my forever Valentine.
+
+I love you more than words can ever say Sweetuu❤️
+
+Always yours,
+Danika 💖`;
+let i=0;
+function typeLetter(){
+  if(i<text.length){
+    letter.innerHTML+=text.charAt(i);
+    i++;
+    setTimeout(typeLetter,50);
+  }
+}
+
+function openLightbox(src){
+  const lb=document.getElementById('lightbox');
+  lb.style.display='flex';
+  lb.querySelector('img').src=src;
+}
+
+// Sparkle effect (safe & lightweight)
+document.addEventListener('mousemove', e => {
+  const s = document.createElement('div');
+  s.style.position = 'fixed';
+  s.style.left = e.clientX + 'px';
+  s.style.top = e.clientY + 'px';
+  s.style.width = '6px';
+  s.style.height = '6px';
+  s.style.borderRadius = '50%';
+  s.style.background = 'radial-gradient(circle, #fff, #ff9acb)';
+  s.style.pointerEvents = 'none';
+  s.style.zIndex = '5';
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), 500);
+});
+
+</script>
+</body>
+</html>
